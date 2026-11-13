@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>饭团出生 · 爸爸行动手册</title>
+<style>
+:root{--bg:#FFF7F0;--card:#FFFFFF;--ink:#2B2118;--sub:#8A7A6B;--red:#D93A2B;--redbg:#FDECEA;--amber:#B7791F;--amberbg:#FEF3D8;--green:#1E7D4F;--greenbg:#E6F4EC;--pink:#E56B8C;--pinkbg:#FDEEF3;--blue:#2563EB;--bluebg:#E8EFFD;--line:#F0E2D3;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:86px;font-size:15px;line-height:1.55}
+.top{position:sticky;top:0;z-index:20;background:#FFF7F0F2;backdrop-filter:blur(8px);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.h-title{font-size:20px;font-weight:800}
+.h-sub{font-size:12.5px;color:var(--sub);margin-top:2px}
+.page{display:none;padding:14px 14px 10px;max-width:640px;margin:0 auto}
+.page-on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.card-red{background:var(--redbg);border-color:#F5C6C0}
+.card-amber{background:var(--amberbg);border-color:#EBD9A0}
+.card-green{background:var(--greenbg);border-color:#BFE3CE}
+.card-pink{background:var(--pinkbg);border-color:#F3CBD8}
+.card-blue{background:var(--bluebg);border-color:#C3D4F7}
+.c-title{font-size:16.5px;font-weight:800;margin-bottom:6px}
+.c-small{font-size:12.5px;color:var(--sub)}
+.big{font-size:17px;font-weight:700}
+.row{display:flex;gap:8px;align-items:flex-start;margin:7px 0}
+.dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--pink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.dot-red{background:var(--red)}
+.dot-green{background:var(--green)}
+.dot-blue{background:var(--blue)}
+.flex1{flex:1}
+.kbd{display:inline-block;background:#2B2118;color:#fff;border-radius:8px;padding:1px 8px;font-weight:700;font-size:13.5px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+.pill-red{background:var(--red);color:#fff}
+.pill-w{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.price{font-weight:800;color:var(--red)}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:13px;font-size:16px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
+.btn-red{background:var(--red);color:#fff}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-sm{display:inline-block;width:auto;padding:7px 14px;font-size:13.5px;border-radius:10px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tabbtn{flex:1;background:none;border:none;padding:8px 2px 9px;font-size:11px;color:var(--sub);cursor:pointer;font-family:inherit}
+.tabico{display:block;font-size:21px;line-height:1.15}
+.tabbtn-on{color:var(--red);font-weight:800}
+.timer-n{font-size:40px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;padding:4px 0}
+.timer-log{font-size:13px;color:var(--sub);max-height:120px;overflow:auto}
+select,input[type=text],textarea{font-family:inherit;font-size:14px}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}
+.cat-head{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+.cat-name{font-size:16px;font-weight:800;flex:1}
+.cat-prog{font-size:12px;color:var(--sub)}
+.bar{height:8px;background:#F3E7D8;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar-in{height:100%;background:var(--green);border-radius:99px;transition:width 0.3s ease}
+.item{display:flex;gap:9px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.chk{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid #D8C6B2;background:#fff;cursor:pointer;font-size:16px;line-height:1;color:var(--green);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.chk-on{background:var(--greenbg);border-color:var(--green)}
+.item-name{font-weight:700;font-size:14.5px}
+.item-done{color:var(--sub);text-decoration:line-through}
+.tag{border:1px solid var(--line);background:#fff;border-radius:999px;font-size:11.5px;padding:3px 9px;cursor:pointer;font-family:inherit}
+.tag-todo{background:#F3E7D8;font-weight:700}
+.tag-buy{background:var(--amberbg);border-color:#EBD9A0;font-weight:700}
+.tag-packed{background:var(--greenbg);border-color:#BFE3CE;font-weight:700}
+.tag-car{background:var(--bluebg);border-color:#C3D4F7;font-weight:700}
+.tag-ok{background:var(--pinkbg);border-color:#F3CBD8;font-weight:700}
+.thumb{width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;flex:0 0 auto}
+.ph-btn{flex:0 0 auto;width:52px;height:52px;border-radius:10px;border:1.5px dashed #D8C6B2;background:#FFFDF9;color:var(--sub);font-size:11px;cursor:pointer;font-family:inherit}
+.del{background:none;border:none;color:#C4B2A0;font-size:16px;cursor:pointer;padding:2px 4px}
+.modal{position:fixed;inset:0;background:#000000D9;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-on{display:flex}
+.modal-img{max-width:100%;max-height:86vh;border-radius:12px}
+.note{font-size:12.5px;color:var(--sub);background:#FFFDF9;border:1px dashed #D8C6B2;border-radius:10px;padding:9px 11px;margin-top:8px}
+ul{padding-left:19px}
+li{margin:4px 0}
+.tl{display:flex;gap:10px;margin:9px 0}
+.tl-t{flex:0 0 64px;font-weight:800;color:var(--red);font-size:13.5px;padding-top:1px}
+.warn{color:var(--red);font-weight:700}
+details{margin:6px 0}
+summary{font-weight:700;cursor:pointer;padding:4px 0}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="h-title">🍙 饭团出生 · 爸爸行动手册</div>
+<div class="h-sub">郑大一附院东院区 · 6号楼（病房楼）2楼产科 ｜ 1楼办住院 ｜ 预产期 11月20日 · 以医生当场判断为准</div>
+</div>
+
+<!-- TAB1 出发 -->
+<div class="page page-on" id="pg-go">
+<div class="card card-red">
+<div class="c-title">🔴 A. 破水 —— 立刻出发，不等宫缩</div>
+<div class="row"><div class="dot dot-red">1</div><div class="flex1"><b>不洗澡、不等待。</b>让妈妈平躺、<b>屁股垫高</b>（枕头垫臀下），减少羊水流出。</div></div>
+<div class="row"><div class="dot dot-red">2</div><div class="flex1">你去装行李：箱子进<b>后备箱</b>，妈妈<b>躺汽车后座</b>。</div></div>
+<div class="row"><div class="dot dot-red">3</div><div class="flex1">直接开车去医院（地址见下方按钮）。到楼下找护士/轮椅，<b>先把人送上2楼产科检查</b>，你再去1楼办手续。</div></div>
+<div class="note">⚠️ 咱家有<b>前置胎盘</b>：破水、出血、腹痛、胎动明显减少，任何一样都<b>不要套用下面的511规则，直接去医院/打120</b>。录音里聊的顺产流程，前提永远是医生最新评估允许试产。</div>
+</div>
+
+<div class="card">
+<div class="c-title">🟡 B. 见红 / 不规律宫缩 —— 先收拾，等规律</div>
+<ul>
+<li>可以先<b>洗头洗澡</b>、把东西收拾齐、吃点东西。</li>
+<li>宫缩不规律（时长时短、间隔乱）先在家观察、记录（用下方计时器）。</li>
+<li>出血变多、像月经量或更多 → 按A处理，立刻出发。</li>
+</ul>
+</div>
+
+<div class="card card-amber">
+<div class="c-title">🟢 C. 规律宫缩 —— 511 是标准，咱家 6~7 分钟就走</div>
+<div class="row"><div class="flex1"><span class="kbd">511</span> ＝ 每 <b>5分钟</b> 一次、每次持续 <b>1分钟</b>、持续 <b>1小时</b> ＝ 规律宫缩。</div></div>
+<div class="row"><div class="flex1">但咱家离医院远：等到 <b>6~7分钟一次</b>（最晚7~8分钟一次）就出发，不等到5分钟。到医院还能自己走上楼办入院，就是这个节奏。</div></div>
+<div class="c-small">简单洗一下可以（见红少量时），破水坚决不洗，见A。</div>
+</div>
+
+<div class="card">
+<div class="c-title">⏱️ 宫缩计时器</div>
+<div class="timer-n" id="tmShow">--:--</div>
+<div class="c-small" style="text-align:center" id="tmHint">宫缩一来就点「开始」，疼过去点「结束」</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button class="btn btn-red flex1" id="tmBtn" onclick="tmToggle()">开始宫缩</button>
+<button class="btn btn-ghost" style="width:96px" onclick="tmReset()">清空</button>
+</div>
+<div class="timer-log" id="tmLog" style="margin-top:10px"></div>
+<div class="note" id="tmVerdict">记录3次以上，我帮你算平均间隔：≤7分钟且每次约1分钟 → 收拾出发。</div>
+</div>
+
+<div class="card">
+<div class="c-title">🚗 出发前 30 秒核对</div>
+<div id="goChecks"></div>
+</div>
+
+<a class="btn btn-pink" href="https://uri.amap.com/search?keyword=郑州大学第一附属医院东院区" target="_blank" rel="noopener">📍 高德导航：郑大一附院东院区（认准6号楼）</a>
+<div style="height:10px"></div>
+<a class="btn btn-ghost" href="tel:120">📞 紧急时打 120</a>
+<div class="note">明天（周六）产检顺路实走一遍：停车 → 6号楼 → 2楼产科 → 1楼办手续窗口，把路线走熟，真到那天不慌。</div>
+</div>
+
+<!-- TAB2 到院 -->
+<div class="page" id="pg-hosp">
+<div class="card">
+<div class="c-title">🏥 到院顺序：先送人，再办手续</div>
+<div class="row"><div class="dot">1</div><div class="flex1">车开到 <b>6号楼楼下</b>，先把妈妈送到 <b>2楼产科</b>：还在流液/走不动 → 找护士要轮椅；能走就直接上。</div></div>
+<div class="row"><div class="dot">2</div><div class="flex1">护士先给妈妈做检查（紧急情况优先处理），你拿<b>住院证</b>去 <b>1楼办住院手续 + 交押金</b>。</div></div>
+<div class="row"><div class="dot">3</div><div class="flex1">一入院就跟护士<b>排单间</b>（不是生完才排）。没排到先住双人间，生完继续排。</div></div>
+<div class="row"><div class="dot">4</div><div class="flex1">开2指前在病房待产；<b>开2指后转待产室</b>，去时领/带那个<b>单独的产房待产包</b>。</div></div>
+</div>
+
+<div class="card">
+<div class="c-title">🛏️ 房型优先级（入院就说这句话）</div>
+<div class="note" style="margin:0 0 8px">话术：「我们要住单间，有就直接住；没有先住双人间，请一开始就帮我们排单间，生完继续排，排不到单间有套房也可以。」</div>
+<ul>
+<li><b>880元 单间</b>：带月子餐、不带月嫂</li>
+<li><b>1100元 单间</b>：带月嫂 + 带月子餐</li>
+<li><b>330元 双人间</b>：过渡凑合，等单间</li>
+<li><b>2000多元 套房</b>：单间实在排不到时兜底（顺产出院快，可能只住约2天，值得）</li>
+</ul>
+</div>
+
+<div class="card card-pink">
+<div class="c-title">👩‍⚕️ 导乐 + 家人陪产：一共 2100 元</div>
+<ul>
+<li><b>导乐 1500元</b>：医院专业助产士一对一。没有导乐时，是2位助产人员管一屋子7~8个产妇；有导乐全程只盯妈妈一个人。</li>
+<li><b>家人陪产 600元</b>：只能进 <b>1人</b>。咱妈赶不上 → 你先进；咱妈到了看能否换人，当场问护士。</li>
+<li><b>下单时机</b>：内检后医生判断<b>可以顺产/试产</b>才找导乐；如果直接剖，就不找。提前跟医生说「能顺的话帮我们安排导乐」。</li>
+<li>拍摄：公立医院产房一般<b>不让拍</b>，剖宫产不让陪产；导乐能否帮忙拍，到时问她。支架先备着，侧面素材能拍就拍。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">✍️ 你可能要签的字（人在产房外）</div>
+<ul>
+<li>打<b>无痛</b>、<b>侧切</b>、顺转剖（俗称顺转剖/“顺砖头”是口误）、胎心不好需紧急处理、生不下来需助产——医生会出来找你签字。</li>
+<li>原则：<b>妈妈清醒时以妈妈同意为准</b>；情况紧急、医生说明必要性后，该签就签，别拖。</li>
+<li>签之前快速问三句：<b>为什么需要？不做的风险？有没有替代？</b></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="c-title">💰 缴费（分两笔，别交混）</div>
+<ul>
+<li>妈妈：押金约 <span class="price">15000~20000元</span>（剖宫产可能更多）</li>
+<li>宝宝：新生儿单独一笔约 <span class="price">1500~2000元</span>，交钱时说「新生儿住院」，工作人员会分开建账</li>
+<li>支付：用<b>妈妈的手机支付宝</b>（钱在余额宝，没放银行卡）；她的手机和证件都在证件包里放一起</li>
+</ul>
+<div class="c-small">血库/备血：医院常规有备血流程，入院时顺口跟医生确认一句即可。父母血型等信息填在下面，只存这台手机、不上网。</div>
+<div style="margin-top:10px">
+<div class="c-small">妈妈血型（本地填写）</div><input class="inp" id="nf1" placeholder="如 AB型 / Rh阳性">
+<div class="c-small" style="margin-top:8px">过敏 / 特殊情况（本地填写）</div><input class="inp" id="nf2" placeholder="如 药物过敏、手术史">
+<div class="c-small" style="margin-top:8px">产科医生 / 助产士称呼（本地填写）</div><input class="inp" id="nf3" placeholder="产检时记下来">
+</div>
+</div>
+</div>
+
+<!-- TAB3 待产包 -->
+<div class="page" id="pg-bag">
+<div class="card">
+<div class="c-title">🧳 待产包清点 <span class="c-small" id="bagPct"></span></div>
+<div class="bar"><div class="bar-in" id="bagBar" style="width:0%"></div></div>
+<div class="c-small">勾选＝已备好；点标签切换状态（待准备/待买/已装箱/在车上/已确认）；每件可传1张照片点开看大图。数据只存这台手机浏览器里，换手机不跟随。红/白/绿三个箱子的分工是我按常理暂定的，等婷婷给你讲完细则，直接改名字、加删物品就行。</div>
+<div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap">
+<button class="tag tag-todo" onclick="setFilter('all')">全部</button>
+<button class="tag" onclick="setFilter('undone')">只看没备好的</button>
+<button class="tag" onclick="setFilter('buy')">只看待买</button>
+</div>
+</div>
+<div id="bagList"></div>
+<div class="card">
+<div class="c-title">➕ 加一件</div>
+<input class="inp" id="addName" placeholder="物品名，如 安全提篮">
+<div style="height:8px"></div>
+<select class="inp" id="addCat"></select>
+<div style="height:8px"></div>
+<button class="btn btn-pink" onclick="addItem()">添加</button>
+<div style="height:8px"></div>
+<button class="btn btn-ghost btn-sm" onclick="resetBag()">恢复默认清单</button>
+</div>
+<div class="note">没排到单间时：东西别一次全搬上楼，先拿产房包+证件包，其余慢慢拿；出院用的厚睡衣和宝宝厚包被<b>始终放车上</b>。</div>
+</div>
+
+<!-- TAB4 喂养 -->
+<div class="page" id="pg-feed">
+<div class="card card-green">
+<div class="c-title">🍼 总原则（住院几天听护士，出院照这个）</div>
+<ul>
+<li><b>母乳优先、按需喂养</b>：新生儿胃只有樱桃→核桃大，少量多次是正常的，不是奶不够。</li>
+<li>每天约 <b>8~12次</b>；护士会交代第一次喂的时间和量，照她的来，并记下来（第几小时、喂了多少、有无大小便）。</li>
+<li>你的活：记喂养日志、拍嗝、换尿布、盯洗澡——妈妈只负责喂和休息。</li>
+</ul>
+</div>
+<div class="card">
+<div class="c-title">📅 出生后时间线</div>
+<div class="tl"><div class="tl-t">0~1小时</div><div class="flex1">出生即接种<b>乙肝疫苗第一针</b>（+卡介苗多在24小时内），这是规范流程、不能拖到出院后补第一针的时机；护士会喊家属，你抱回病房后<b>宝宝不再离开自家人视线</b>。</div></div>
+<div class="tl"><div class="tl-t">第1天</div><div class="flex1">早接触、早吸吮。观察胎便（墨绿色）排出、第一次排尿。</div></div>
+<div class="tl"><div class="tl-t">第2天</div><div class="flex1"><b>统一洗澡</b>：你跟到洗澡间外<b>全程盯着不离视线</b>——新生儿长得都像、腕带偏松会掉，怕抱错。可提前商量一个小标记办法（问护士允许的方式）。</div></div>
+<div class="tl"><div class="tl-t">72小时后</div><div class="flex1"><b>足底血筛查</b>（见下方详解）。黄疸监测也在这个阶段，听医生安排照光与否。</div></div>
+<div class="tl"><div class="tl-t">出院前</div><div class="flex1">确认：疫苗已打、筛查已采、听力筛查做了没、出生证明怎么办（名字没定可先问清时限）。</div></div>
+</div>
+<div class="card">
+<div class="c-title">🍼 奶瓶喂养（婷婷说要教你的，爸爸版步骤）</div>
+<div class="row"><div class="dot dot-green">1</div><div class="flex1">洗手 → 奶瓶奶嘴<b>消毒</b>（煮沸/消毒柜）→ 按奶粉罐说明<b>先加水、后加粉</b>，平勺刮平。</div></div>
+<div class="row"><div class="dot dot-green">2</div><div class="flex1">滴在<b>手腕内侧</b>试温：温热不烫。奶液要充满奶嘴，减少吃进空气。</div></div>
+<div class="row"><div class="dot dot-green">3</div><div class="flex1">45度抱喂，<b>绝不平躺喂、绝不把奶瓶支起来</b>。中途停一下，让她喘口气。</div></div>
+<div class="row"><div class="dot dot-green">4</div><div class="flex1"><b>拍嗝</b>：竖抱趴肩上、空心掌从下往上轻拍5~10分钟，出嗝再放下；放下必须<b>仰卧、床面平整无软物</b>（安全睡眠）。</div></div>
+<div class="row"><div class="dot dot-green">5</div><div class="flex1">剩奶<b>1小时后倒掉</b>，不回锅、不下顿再喂。</div></div>
+<div class="note">呛奶：立刻侧身/俯趴在手臂上拍背，不要竖抱；呼吸异常、脸色发青 → 马上喊护士/就医。</div>
+</div>
+<div class="card card-blue">
+<div class="c-title">🦶 足底血到底查什么？（你们问的，我查清了）</div>
+<ul>
+<li><b>不是查过敏、不是查基因好坏</b>，是国家规定的<b>新生儿疾病筛查</b>：查几种“生下来看不出、但早治能避免不可逆伤害”的病。</li>
+<li>主要包括：<b>先天性甲状腺功能减低症</b>（呆小症，不治影响智力发育）、<b>苯丙酮尿症等氨基酸代谢异常</b>、<b>G6PD缺乏症</b>（溶血/蚕豆病相关）、<b>先天性肾上腺皮质增生症</b>等（各地筛查病种略有增减）。</li>
+<li><b>为什么72小时后</b>：要<b>充分喂养8次以上</b>代谢物才测得准，太早采会假阴/假阳、白扎一针。</li>
+<li><b>为什么最迟20天</b>：超过出生20天结果时效和干预窗口都受影响——这病就是抢时间，确诊越晚、损伤越不可逆。所以不是“大点再采也一样”，<b>别拖</b>。</li>
+<li>采血就是足跟扎一下挤几滴血，哭两声就完事，比起漏筛的风险，这一下值得。</li>
+</ul>
+</div>
+<div class="card">
+<div class="c-title">👀 每天观察四件事</div>
+<ul>
+<li><b>吃</b>：次数、时长/奶量，有没有拒奶、嗜睡叫不醒</li>
+<li><b>拉</b>：胎便→黄色便过渡，次数；尿量逐日增加</li>
+<li><b>黄</b>：皮肤/眼白发黄加重、蔓延到四肢 → 告诉医生测胆红素</li>
+<li><b>脐</b>：脐带残端保持干燥，红肿、渗液、臭味 → 就医</li>
+</ul>
+</div>
+</div>
+
+<!-- TAB5 妈妈护理 -->
+<div class="page" id="pg-mom">
+<div class="card card-pink">
+<div class="c-title">🌸 总原则：妈妈的任务只有三件</div>
+<div class="big" style="text-align:center;padding:6px 0">喂奶 · 吃饭 · 睡觉</div>
+<div class="c-small">其余全是爸爸和家人的：记日志、拍嗝、换尿布、洗奶瓶、挡访客、跑手续。前置胎盘产后更要盯出血，妈妈起身、下床都要有人扶。</div>
+</div>
+<div class="card">
+<div class="c-title">🩹 顺产 / 剖宫产分别注意</div>
+<details open><summary>顺产（含侧切）</summary>
+<ul>
+<li>会阴伤口：每次便后<b>温水冲洗、从前向后</b>，保持干燥；坐浴听医生安排。</li>
+<li>产后几小时内要<b>自主排尿</b>，尿不出及时告诉护士。</li>
+<li>尽早下床慢走，防血栓、促排恶露，但不逞强。</li>
+</ul></details>
+<details><summary>剖宫产</summary>
+<ul>
+<li>伤口敷料保持干燥，咳嗽/起身时<b>双手护住伤口</b>（抱枕头压着也行）。</li>
+<li>术后排气前饮食听医生的，从流食慢慢过渡，别急着大补。</li>
+<li>下床更要扶稳，头晕立刻坐下喊人。</li>
+</ul></details>
+</div>
+<div class="card">
+<div class="c-title">🩸 恶露时间线（判断正不正常就看它）</div>
+<div class="tl"><div class="tl-t">1~3天</div><div class="flex1">血性恶露，量较多、鲜红，属正常。</div></div>
+<div class="tl"><div class="tl-t">4~14天</div><div class="flex1">浆液性，颜色变淡粉/褐，量渐少。</div></div>
+<div class="tl"><div class="tl-t">2周后</div><div class="flex1">白色恶露，淡黄白色，持续数周，总时长一般4~6周干净。</div></div>
+<div class="note"><span class="warn">异常信号：</span>量突然变大（1小时浸透整片卫生巾）、大血块、恶露发臭、颜色由淡转鲜红反复 → 立刻告诉医生。</div>
+</div>
+<div class="card">
+<div class="c-title">🍲 吃与睡</div>
+<ul>
+<li>月子餐医院单间自带；家里送餐以<b>清淡、蛋白质够、汤水足</b>为准，不搞油腻大补堵奶。</li>
+<li><b>堵奶/涨奶</b>：让宝宝多吸是最有效的疏通；乳房硬块+发烧 → 警惕乳腺炎，及时就医。</li>
+<li>睡眠跟宝宝对齐：<b>宝宝睡妈妈就睡</b>，夜里你值前半夜、家人后半夜提前说好，别让妈妈连轴转。</li>
+</ul>
+</div>
+<div class="card">
+<div class="c-title">💛 情绪这一关</div>
+<ul>
+<li>产后3~5天激素骤降，哭、烦躁、委屈都很常见（产后情绪低落），多在两周内自行缓解——<b>不是矫情，是生理的</b>。</li>
+<li>你的活：不讲道理、多接手、让她睡整觉；访客和育儿意见你来挡。</li>
+<li>持续超过两周不缓解、失眠、自责、提不起兴趣，甚至有伤害自己/宝宝的念头 → <b>产后抑郁信号，尽快就医</b>，这病靠意志好不了。</li>
+</ul>
+</div>
+<div class="card card-red">
+<div class="c-title">🚑 产后红旗：出现任何一个，立即就医/喊人</div>
+<ul>
+<li>阴道大出血、头晕心慌、脸色苍白</li>
+<li>发热 ≥38℃、伤口红肿渗液疼痛加重</li>
+<li>剧烈头痛、视物模糊、上腹痛（警惕产后子痫）</li>
+<li>胸痛、气短、一侧小腿肿痛（警惕血栓）</li>
+<li>排尿困难、尿痛，或情绪红旗（见上）</li>
+</ul>
+</div>
+</div>
+
+<div class="tabbar">
+<button class="tabbtn tabbtn-on" id="tb-go" onclick="goTab('go')"><span class="tabico">🚨</span>出发</button>
+<button class="tabbtn" id="tb-hosp" onclick="goTab('hosp')"><span class="tabico">🏥</span>到院</button>
+<button class="tabbtn" id="tb-bag" onclick="goTab('bag')"><span class="tabico">🧳</span>待产包</button>
+<button class="tabbtn" id="tb-feed" onclick="goTab('feed')"><span class="tabico">🍼</span>喂养</button>
+<button class="tabbtn" id="tb-mom" onclick="goTab('mom')"><span class="tabico">🌸</span>妈妈护理</button>
+</div>
+
+<div class="modal" id="imgModal" onclick="this.classList.remove('modal-on')"><img class="modal-img" id="imgBig" alt="照片"></div>
+<input type="file" id="fileInp" accept="image/*" style="display:none">
+
+<script>
+var LS='fantuan_v3';
+var TAGS=[['todo','待准备'],['buy','待买'],['packed','已装箱'],['car','在车上'],['ok','已确认']];
+var CATS=[
+{id:'fang',ico:'🎒',name:'产房待产包',desc:'开2指去待产室只带这个包，单独放、随手能拎走'},
+{id:'zheng',ico:'📄',name:'证件包',desc:'随身最外层，不进箱子'},
+{id:'hong',ico:'🧳',name:'红皮箱',desc:'暂定：妈妈住院用品（等婷婷讲完细则再改）'},
+{id:'bai',ico:'🧳',name:'白皮箱',desc:'暂定：宝宝住院用品（同上）'},
+{id:'lv',ico:'🟩',name:'绿箱子',desc:'暂定：日用杂物 + 爸爸用品（同上）'},
+{id:'che',ico:'🚗',name:'先放车上',desc:'出院才用，不搬上楼'}];
+function defItems(){return [
+['fang','产褥垫（大号）','1包','todo'],['fang','计量卫生巾/安心裤','若干','todo'],['fang','一次吸管杯/弯头吸管','','todo'],['fang','功能饮料（尖叫等）','2瓶','buy'],['fang','饼干/巧克力（补能量）','','buy'],['fang','手机 + 充电宝','','todo'],['fang','宝宝纸尿裤 NB','2片','todo'],['fang','胎帽/小包单（问医院是否自备）','','ok'],
+['zheng','夫妻双方身份证','','todo'],['zheng','医保凭证/就诊卡','','todo'],['zheng','产检病历本 + 全部报告','','todo'],['zheng','住院证','','todo'],['zheng','妈妈手机（支付宝缴费）','','todo'],['zheng','银行卡（备用）','','todo'],
+['hong','哺乳睡衣','2套','todo'],['hong','哺乳内衣 + 防溢乳垫','','todo'],['hong','袜子 + 拖鞋','','todo'],['hong','洗漱包 + 毛巾','','todo'],['hong','餐具 + 保温杯','','todo'],['hong','一次性内裤','1包','todo'],
+['bai','纸尿裤 NB','1包','todo'],['bai','宝宝小衣服 52/59','各2件','todo'],['bai','包被（住院用薄款）','1条','todo'],['bai','奶瓶 + 奶刷','','todo'],['bai','小罐奶粉（备用）','1罐','buy'],['bai','棉柔巾 + 湿巾 + 护臀膏','','todo'],
+['lv','爸爸换洗衣物 + 拖鞋','','todo'],['lv','充电器/数据线','','todo'],['lv','折叠盆 + 衣架 + 垃圾袋','','todo'],['lv','抽纸 + 卷纸','','todo'],
+['che','妈妈出院厚长睡衣','1套','car'],['che','宝宝出院厚包被','1条','car'],['che','安全提篮/安全座椅（出院坐车）','','ok']].map(function(r,i){return{id:'d'+i,cat:r[0],name:r[1],qty:r[2],tag:r[3],done:false,photo:''}})}
+var state=null;
+function load(){try{state=JSON.parse(localStorage.getItem(LS))}catch(e){state=null}
+if(!state||!state.items){state={items:defItems(),notes:{},filter:'all',go:{}}}
+return state}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){alert('照片太多，手机浏览器存不下了：请删几张旧照片再试')}}
+load();
+function goTab(t){['go','hosp','bag','feed','mom'].forEach(function(x){document.getElementById('pg-'+x).classList.toggle('page-on',x===t);document.getElementById('tb-'+x).classList.toggle('tabbtn-on',x===t)});window.scrollTo(0,0)}
+/* 宫缩计时 */
+var tmStart=null,tmInt=null,tmList=[];
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r}
+function tmToggle(){var b=document.getElementById('tmBtn');
+if(tmStart===null){tmStart=Date.now();b.textContent='结束（不疼了）';document.getElementById('tmHint').textContent='宫缩进行中…';
+tmInt=setInterval(function(){document.getElementById('tmShow').textContent=fmt(Math.floor((Date.now()-tmStart)/1000))},500)}
+else{clearInterval(tmInt);var dur=Math.round((Date.now()-tmStart)/1000);var last=tmList.length?tmList[tmList.length-1].t:null;var gap=last?Math.round((tmStart-last)/60):null;
+tmList.push({t:tmStart,dur:dur,gap:gap});tmStart=null;b.textContent='开始宫缩';document.getElementById('tmHint').textContent='记下了，等下一次宫缩';
+document.getElementById('tmShow').textContent='--:--';tmRender();save()}}
+function tmRender(){var h=tmList.map(function(x,i){return '第'+(i+1)+'次：持续'+x.dur+'秒'+(x.gap?'，距上次 '+x.gap+' 分钟':'')}).join('<br>');
+document.getElementById('tmLog').innerHTML=h;
+var gaps=tmList.map(function(x){return x.gap}).filter(function(x){return x});
+if(gaps.length>=2){var avg=(gaps.reduce(function(a,b){return a+b},0)/gaps.length).toFixed(1);
+document.getElementById('tmVerdict').innerHTML='最近平均间隔约 <b>'+avg+' 分钟</b>。'+(avg<=7?'已到咱家出发线（6~7分钟）：<b>收拾出发</b>。若同时破水/出血，跳过等待立刻走。':'还没到7分钟线，继续记录；破水/出血/胎动减少随时立刻走。')}}
+function tmReset(){tmList=[];tmRender();document.getElementById('tmVerdict').textContent='记录3次以上，我帮你算平均间隔：≤7分钟且每次约1分钟 → 收拾出发。'}
+/* 出发核对 */
+var GOCHECKS=['妈妈已平躺/坐稳，破水时臀部垫高','箱子进后备箱，证件包随身','导航已设：郑大一附院东院区 6号楼','妈妈手机、充电宝在手边','已电话通知咱妈/家人'];
+function renderGo(){document.getElementById('goChecks').innerHTML=GOCHECKS.map(function(c,i){var on=state.go[i];
+return '<div class="item"><div class="chk '+(on?'chk-on':'')+'" onclick="toggleGo('+i+')">'+(on?'✓':'')+'</div><div class="flex1 '+(on?'item-done':'')+'" style="font-weight:600">'+c+'</div></div>'}).join('')}
+function toggleGo(i){state.go[i]=!state.go[i];save();renderGo()}
+/* 待产包 */
+function tagName(t){for(var i=0;i<TAGS.length;i++){if(TAGS[i][0]===t)return TAGS[i][1]}return t}
+function nextTag(t){for(var i=0;i<TAGS.length;i++){if(TAGS[i][0]===t)return TAGS[(i+1)%TAGS.length][0]}return 'todo'}
+function renderBag(){var list=document.getElementById('bagList');var html='';
+var total=state.items.length,done=state.items.filter(function(x){return x.done}).length;
+document.getElementById('bagPct').textContent='已备 '+done+' / '+total;
+document.getElementById('bagBar').style.width=(total?Math.round(done*100/total):0)+'%';
+CATS.forEach(function(c){var items=state.items.filter(function(x){return x.cat===c.id});
+if(state.filter==='undone'){items=items.filter(function(x){return !x.done})}
+if(state.filter==='buy'){items=items.filter(function(x){return x.tag==='buy'})}
+if(!items.length&&state.filter!=='all')return;
+var cd=state.items.filter(function(x){return x.cat===c.id&&x.done}).length,ct=state.items.filter(function(x){return x.cat===c.id}).length;
+html+='<div class="card"><div class="cat-head"><div style="font-size:20px">'+c.ico+'</div><div class="cat-name">'+c.name+'</div><div class="cat-prog">'+cd+'/'+ct+'</div></div><div class="c-small">'+c.desc+'</div>';
+items.forEach(function(x){html+='<div class="item"><div class="chk '+(x.done?'chk-on':'')+'" onclick="toggleItem(\''+x.id+'\')">'+(x.done?'✓':'')+'</div><div class="flex1"><div class="item-name '+(x.done?'item-done':'')+'">'+esc(x.name)+(x.qty?' <span class="c-small">'+esc(x.qty)+'</span>':'')+'</div><button class="tag tag-'+x.tag+'" onclick="cycleTag(\''+x.id+'\')">'+tagName(x.tag)+' ▾</button></div>'
++(x.photo?'<img class="thumb" src="'+x.photo+'" onclick="showImg(\''+x.id+'\')">':'<button class="ph-btn" onclick="pickPhoto(\''+x.id+'\')">📷<br>加照片</button>')
++'<button class="del" onclick="delItem(\''+x.id+'\')">✕</button></div>'});
+html+='</div>'});
+list.innerHTML=html||'<div class="card">这个筛选下没有物品。</div>';
+document.getElementById('addCat').innerHTML=CATS.map(function(c){return '<option value="'+c.id+'">'+c.ico+' '+c.name+'</option>'}).join('')}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function setFilter(f){state.filter=f;save();renderBag()}
+function findItem(id){return state.items.filter(function(x){return x.id===id})[0]}
+function toggleItem(id){var x=findItem(id);x.done=!x.done;save();renderBag()}
+function cycleTag(id){var x=findItem(id);x.tag=nextTag(x.tag);save();renderBag()}
+function delItem(id){if(confirm('删掉这件？')){state.items=state.items.filter(function(x){return x.id!==id});save();renderBag()}}
+function addItem(){var n=document.getElementById('addName').value.trim();if(!n){alert('先写物品名');return}
+state.items.push({id:'u'+Date.now(),cat:document.getElementById('addCat').value,name:n,qty:'',tag:'todo',done:false,photo:''});
+document.getElementById('addName').value='';save();renderBag()}
+function resetBag(){if(confirm('恢复默认清单？你的勾选、照片和新增都会清掉。')){state.items=defItems();save();renderBag()}}
+var photoFor=null;
+function pickPhoto(id){photoFor=id;document.getElementById('fileInp').click()}
+document.getElementById('fileInp').addEventListener('change',function(e){var f=e.target.files[0];if(!f||!photoFor)return;
+var img=new Image();var url=URL.createObjectURL(f);
+img.onload=function(){var mx=900,sc=Math.min(1,mx/Math.max(img.width,img.height));
+var cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+findItem(photoFor).photo=cv.toDataURL('image/jpeg',0.72);photoFor=null;save();renderBag()};
+img.src=url;e.target.value=''});
+function showImg(id){var x=findItem(id);document.getElementById('imgBig').src=x.photo;document.getElementById('imgModal').classList.add('modal-on')}
+/* 到院本地备注 */
+['nf1','nf2','nf3'].forEach(function(id){var el=document.getElementById(id);el.value=(state.notes&&state.notes[id])||'';
+el.addEventListener('input',function(){state.notes[id]=el.value;save()})});
+renderGo();renderBag();tmRender();
+</script>
+</body>
+</html>
