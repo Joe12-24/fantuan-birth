@@ -332,25 +332,28 @@ summary{font-weight:700;cursor:pointer;padding:4px 0}
 <input type="file" id="fileInp" accept="image/*" style="display:none">
 
 <script>
-var LS='fantuan_v3';
+var LS='fantuan_v3'; var BAGVER=2;
 var TAGS=[['todo','待准备'],['buy','待买'],['packed','已装箱'],['car','在车上'],['ok','已确认']];
 var CATS=[
-{id:'fang',ico:'🎒',name:'产房待产包',desc:'开2指去待产室只带这个包，单独放、随手能拎走'},
-{id:'zheng',ico:'📄',name:'证件包',desc:'随身最外层，不进箱子'},
-{id:'hong',ico:'🧳',name:'红皮箱',desc:'暂定：妈妈住院用品（等婷婷讲完细则再改）'},
-{id:'bai',ico:'🧳',name:'白皮箱',desc:'暂定：宝宝住院用品（同上）'},
-{id:'lv',ico:'🟩',name:'绿箱子',desc:'暂定：日用杂物 + 爸爸用品（同上）'},
+{id:'fang',ico:'🎒',name:'白色手提包 · 产房/随身先用',desc:'图12-13的白包红把手（四季喵），打开先用；是否就是产房包待你确认'},
+{id:'zheng',ico:'📄',name:'证件包',desc:'随身最外层，不进箱子；保单/证件拍照和上网时遮住号码'},
+{id:'hongpi',ico:'🧳',name:'红皮箱 · 妈妈用品',desc:'棕红皮箱，图1-4确认：妈妈衣物、吸奶器、安睡裤这一箱'},
+{id:'baobao',ico:'🧳',name:'红箱 · 宝宝用品',desc:'大红行李箱，图5-10和图14确认：宝宝衣物、纸尿裤、洗护这一箱'},
+{id:'lv',ico:'🟩',name:'绿箱子',desc:'录音103先讲的箱子，但本批14张照片还没拍到它打开的样子，以下先按录音列，待补图校准'},
+{id:'dai',ico:'🏠',name:'家里待装箱',desc:'图11：还没进箱、在桌上备着的东西'},
 {id:'che',ico:'🚗',name:'先放车上',desc:'出院才用，不搬上楼'}];
 function defItems(){return [
-['fang','产褥垫（大号）','1包','todo'],['fang','计量卫生巾/安心裤','若干','todo'],['fang','一次吸管杯/弯头吸管','','todo'],['fang','功能饮料（尖叫等）','2瓶','buy'],['fang','饼干/巧克力（补能量）','','buy'],['fang','手机 + 充电宝','','todo'],['fang','宝宝纸尿裤 NB','2片','todo'],['fang','胎帽/小包单（问医院是否自备）','','ok'],
-['zheng','夫妻双方身份证','','todo'],['zheng','医保凭证/就诊卡','','todo'],['zheng','产检病历本 + 全部报告','','todo'],['zheng','住院证','','todo'],['zheng','妈妈手机（支付宝缴费）','','todo'],['zheng','银行卡（备用）','','todo'],
-['hong','哺乳睡衣','2套','todo'],['hong','哺乳内衣 + 防溢乳垫','','todo'],['hong','袜子 + 拖鞋','','todo'],['hong','洗漱包 + 毛巾','','todo'],['hong','餐具 + 保温杯','','todo'],['hong','一次性内裤','1包','todo'],
-['bai','纸尿裤 NB','1包','todo'],['bai','宝宝小衣服 52/59','各2件','todo'],['bai','包被（住院用薄款）','1条','todo'],['bai','奶瓶 + 奶刷','','todo'],['bai','小罐奶粉（备用）','1罐','buy'],['bai','棉柔巾 + 湿巾 + 护臀膏','','todo'],
-['lv','爸爸换洗衣物 + 拖鞋','','todo'],['lv','充电器/数据线','','todo'],['lv','折叠盆 + 衣架 + 垃圾袋','','todo'],['lv','抽纸 + 卷纸','','todo'],
+['fang','产褥垫大包（十月结晶，25片装字样）','产后垫床/产房消耗·图13确认','packed'],['fang','可心柔抽纸','擦手擦脸·图13确认','packed'],['fang','湿巾（包内小包）','清洁·图13确认','packed'],['fang','绿色卷状物（待确认）','图13左下，疑收腹带/毛巾，待你确认','packed'],['fang','计量卫生巾/安心裤','产后计量出血量·原计划','todo'],['fang','一次吸管杯/弯头吸管','躺着喝水·原计划','todo'],['fang','功能饮料','待产补能量·原计划','buy'],['fang','饼干/巧克力','待产补能量·原计划','buy'],['fang','手机 + 充电宝','随身·原计划','todo'],['fang','宝宝纸尿裤 NB','产房备2片·原计划','todo'],
+['zheng','夫妻双方身份证','','todo'],['zheng','医保凭证/就诊卡','','todo'],['zheng','产检病历本 + 全部报告','','todo'],['zheng','住院证','','todo'],['zheng','保单（录音103提到）','号码不要拍照上网','todo'],['zheng','妈妈手机（支付宝缴费）','','todo'],['zheng','银行卡（备用）','','todo'],
+['hongpi','月子服/哺乳睡衣（灰色袋+花色袋）','住院换洗、喂奶方便·图1确认','packed'],['hongpi','条纹毛巾/浴巾袋（绿黄条纹等）','洗漱擦身·图1确认','packed'],['hongpi','宝宝小衣物袋（奶黄袋，图1左下）','也可能为妈妈小件，待确认','packed'],['hongpi','计量卫生巾（MC字样包，图1底部）','产后前两天计量·图1确认','packed'],['hongpi','Babycare护理垫/卫生巾 XL 600mm（图1右侧）','产后垫护·名称待确认','packed'],['hongpi','吸奶器 熊猫布布 Smart Panda Pro（主机+配件+说明书）','涨奶时吸奶、存奶·图3-4确认','packed'],['hongpi','安睡裤 护舒宝无痕经期裤 M-L/XL','产后恶露期当内裤穿·图3-4确认','packed'],['hongpi','粉色盒装物（图3-4，待确认）','盒身字样不清，待你确认','packed'],['hongpi','白色抽绳袋装物（图4左上，待确认）','待你确认','packed'],['hongpi','宽齿梳（箱盖网兜）','产后梳头·图2确认','packed'],['hongpi','护理小紫管（箱盖网兜）','疑乳头/护肤膏，待确认·图1-2','packed'],['hongpi','黑色相机','记录用·图1-2确认','packed'],['hongpi','哺乳内衣 + 防溢乳垫','录音103提到·本箱照片未单独拍到','todo'],['hongpi','开塞露','录音103提到·箱位待确认','todo'],
+['baobao','纸尿裤 NB 大王天使','宝宝换尿布·图14确认','packed'],['baobao','婴儿隔尿垫 M码20片（整包）','换尿布时垫下面·图14确认','packed'],['baobao','隔尿垫散装一叠（蓝小熊图案）','同上·图6确认','packed'],['baobao','棉柔巾 100%棉 80抽（多包）','蘸温水擦脸擦屁股·图14确认','packed'],['baobao','婴幼儿手口湿巾','应急清洁·图14确认','packed'],['baobao','包被（手写标注袋）','裹宝宝/出院防风·图10确认','packed'],['baobao','浴巾（蓝点袋，手写标注）','宝宝洗澡后裹身·图10确认','packed'],['baobao','纱布盖毯/包巾（白色小图案）','盖肚子/当包巾·图6确认','packed'],['baobao','宝宝换洗衣服（多袋，部分手写标注）','住院换洗·图7-9确认','packed'],['baobao','方巾（手写标注，3条）','喂奶垫肩/擦口水·图8确认','packed'],['baobao','艾维诺Aveeno婴儿洗发沐浴露 354ml','宝宝洗澡·图7确认','packed'],['baobao','Bepanthen护臀膏','防红屁股，换尿布薄涂·图7确认','packed'],['baobao','抚触油（小黄瓶）','洗澡后抚触·图7确认（名称待确认）','packed'],['baobao','绿盖大罐（图7-8，待确认）','疑面霜/护臀类，待你确认','packed'],['baobao','衣架（一把，箱盖网兜）','病房晾小衣服毛巾·图5确认','packed'],
+['lv','小便器/站尿器','录音103提到：产后不方便下床时用·未拍到','todo'],['lv','一次性马桶垫','录音103提到：医院马桶垫着用·未拍到','todo'],['lv','暖宝宝','录音103提到：保暖/热敷·未拍到','todo'],['lv','奶瓶 + 硅胶清洗剂','录音103提到：喂奶与清洗·未拍到','todo'],['lv','奶粉（小罐备用）','录音103提到：母乳不够时备用·未拍到','todo'],['lv','恒温壶','录音103提到：恒温水冲奶/喝水·未拍到','todo'],['lv','一次性内裤/洗漱/消毒用品','录音摘要提到·箱位待确认','todo'],
+['dai','天然矿泉水大瓶','3瓶·图11确认：装恒温壶/冲奶/妈妈喝，待装箱','todo'],['dai','山茶油（礼盒袋）','1袋·图11确认：宝宝抚触/护肤，待装箱','todo'],
 ['che','妈妈出院厚长睡衣','1套','car'],['che','宝宝出院厚包被','1条','car'],['che','安全提篮/安全座椅（出院坐车）','','ok']].map(function(r,i){return{id:'d'+i,cat:r[0],name:r[1],qty:r[2],tag:r[3],done:false,photo:''}})}
 var state=null;
 function load(){try{state=JSON.parse(localStorage.getItem(LS))}catch(e){state=null}
-if(!state||!state.items){state={items:defItems(),notes:{},filter:'all',go:{}}}
+if(!state||!state.items){state={items:defItems(),notes:{},filter:'all',go:{},bagVer:BAGVER}}
+else if(state.bagVer!==BAGVER){var oldm={};state.items.forEach(function(x){oldm[x.name]=x});var ni=defItems();ni.forEach(function(x){var o=oldm[x.name];if(o){x.done=o.done;x.tag=o.tag;x.photo=o.photo}});state.items=ni;state.bagVer=BAGVER;try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
 return state}
 function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){alert('照片太多，手机浏览器存不下了：请删几张旧照片再试')}}
 load();
