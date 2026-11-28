@@ -407,7 +407,6 @@ summary{font-weight:700;cursor:pointer;padding:4px 0}
 <div class="card">
 <div class="c-title">📒 全部记录（只能删，不能改）</div>
 <div id="lgList"></div>
-<button class="btn btn-ghost" style="margin-top:8px" onclick="lgClear()">清空全部日志</button>
 </div>
 
 <div class="card card-green">
@@ -621,7 +620,6 @@ if(isNaN(drank)){alert('先填喝了多少 ml');return}
 if(drank<0||drank>prep+30){alert('喝的量不对：不能小于0，也不能比冲的量多太多');return}
 milkLog.push({t:Date.now(),prep:prep,drank:drank});document.getElementById('lgDrank').value='';lgSave();lgRender()}
 function lgDel(i){if(confirm('删掉这条记录？删了恢复不了。')){milkLog.splice(i,1);lgSave();lgRender()}}
-function lgClear(){if(confirm('清空全部喂养日志？')){milkLog=[];lgSave();lgRender()}}
 function fmtDT(t){var d=new Date(t);var hh=d.getHours(),mm=d.getMinutes();
 return (d.getMonth()+1)+'-'+d.getDate()+' '+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm}
 function lgRender(){var el=document.getElementById('lgList');if(!el)return;
@@ -640,27 +638,39 @@ function setupCanvas(cv,h){var dpr=window.devicePixelRatio||1;var w=cv.clientWid
 cv.width=w*dpr;cv.height=h*dpr;var ctx=cv.getContext('2d');if(!ctx)return null;ctx.scale(dpr,dpr);
 return {ctx:ctx,w:w,h:h}}
 function drawFeedChart(){var cv=document.getElementById('feedChart');if(!cv)return;
-var box=setupCanvas(cv,190);if(!box)return;var ctx=box.ctx,W=box.w,H=box.h;
-var data=milkLog.slice(-30);var note=document.getElementById('feedChartNote');
-if(data.length<2){note.textContent='记满2顿就开始自动画线。';return}
-note.textContent='最近 '+data.length+' 顿 · 第一顿 '+fmtDT(data[0].t)+' · 最新一顿 '+data[data.length-1].drank+'ml';
-var maxV=150;data.forEach(function(x){if(x.prep>maxV)maxV=x.prep});
-var padL=30,padR=8,padT=10,padB=22;var iw=W-padL-padR,ih=H-padT-padB;
-ctx.strokeStyle='#E8DCCB';ctx.fillStyle='#8A7A6B';ctx.font='10px sans-serif';ctx.lineWidth=1;
-[0,60,120].forEach(function(v){if(v>maxV)return;var y=padT+ih-(v/maxV)*ih;
-ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();ctx.fillText(v+'',4,y+3)});
-var step=iw/Math.max(data.length-1,1);
-data.forEach(function(x,i){var cx=padL+step*i;var bh=(x.prep/maxV)*ih;
-ctx.fillStyle='#EDE4D6';ctx.fillRect(cx-5,padT+ih-bh,10,bh)});
+cv.style.height='215px';var box=setupCanvas(cv,215);if(!box)return;var ctx=box.ctx,W=box.w,H=box.h;
+var data=milkLog.slice(-40);var note=document.getElementById('feedChartNote');
+if(data.length<2){note.textContent='记满2顿就开始自动画线，横轴按真实时间（含分钟）排。';return}
+var maxV=90;data.forEach(function(x){if(x.prep>maxV)maxV=x.prep});
+maxV=Math.ceil(maxV/30)*30;
+var t0=data[0].t,t1=data[data.length-1].t;
+if(t1-t0<3600000){t0=t0-1800000;t1=t1+1800000}
+var padL=32,padR=10,padT=16,padB=34;var iw=W-padL-padR,ih=H-padT-padB;
+function X(t){return padL+((t-t0)/(t1-t0))*iw}
+function Y(v){return padT+ih-(v/maxV)*ih}
+ctx.strokeStyle='#E8DCCB';ctx.fillStyle='#8A7A6B';ctx.font='10px sans-serif';ctx.lineWidth=1;ctx.textAlign='left';
+for(var v=0;v<=maxV;v+=30){ctx.beginPath();ctx.moveTo(padL,Y(v));ctx.lineTo(W-padR,Y(v));ctx.stroke();ctx.fillText(v+'',6,Y(v)+3)}
+data.forEach(function(x){var cx=X(x.t);ctx.fillStyle='#EDE4D6';var top=Y(x.prep);ctx.fillRect(cx-6,top,12,(padT+ih)-top)});
 ctx.strokeStyle='#E56B8C';ctx.lineWidth=2;ctx.beginPath();
-data.forEach(function(x,i){var cx=padL+step*i;var cy=padT+ih-(x.drank/maxV)*ih;
-if(i===0)ctx.moveTo(cx,cy);else ctx.lineTo(cx,cy)});
-ctx.stroke();ctx.fillStyle='#E56B8C';
-data.forEach(function(x,i){var cx=padL+step*i;var cy=padT+ih-(x.drank/maxV)*ih;
-ctx.beginPath();ctx.arc(cx,cy,3,0,6.3);ctx.fill()});
-ctx.fillStyle='#8A7A6B';ctx.font='10px sans-serif';
-data.forEach(function(x,i){if(i%Math.ceil(data.length/4)!==0&&i!==data.length-1)return;
-var cx=padL+step*i;var d=new Date(x.t);ctx.fillText((d.getMonth()+1)+'-'+d.getDate()+' '+d.getHours()+'时',Math.min(cx-14,W-52),H-6)})}
+data.forEach(function(x,i){var cx=X(x.t),cy=Y(x.drank);if(i===0)ctx.moveTo(cx,cy);else ctx.lineTo(cx,cy)});
+ctx.stroke();
+data.forEach(function(x,i){var cx=X(x.t),cy=Y(x.drank);
+ctx.fillStyle='#E56B8C';ctx.beginPath();ctx.arc(cx,cy,3.2,0,6.3);ctx.fill();
+if(data.length<=14||i===data.length-1||x.drank===maxV){ctx.fillStyle='#2B2118';ctx.font='bold 10px sans-serif';ctx.fillText(x.drank+'',Math.min(Math.max(cx-8,padL),W-30),cy-7);ctx.font='10px sans-serif'}});
+ctx.fillStyle='#8A7A6B';ctx.textAlign='center';
+var ticks=4;var seen={};
+for(var k=0;k<=ticks;k++){var tt=t0+(t1-t0)*k/ticks;var d=new Date(tt);
+var lab=(d.getMonth()+1)+'-'+d.getDate()+' '+(d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();
+if(seen[lab])continue;seen[lab]=1;
+var tx=X(tt);tx=Math.min(Math.max(tx,padL+24),W-padR-24);
+ctx.fillText(lab,tx,padT+ih+16);
+var mins=Math.round((tt-t0)/60000);
+ctx.fillText(k===0?'起':('+'+mins+'分'),tx,padT+ih+28)}
+ctx.textAlign='left';
+var gapTxt='';
+if(data.length>=2){var lastGap=Math.round((data[data.length-1].t-data[data.length-2].t)/60000);
+gapTxt=' · 上两顿间隔 '+lastGap+' 分钟'}
+note.textContent='横轴＝真实时间（含分钟），共 '+data.length+' 顿 · '+fmtDT(data[0].t)+' → '+fmtDT(data[data.length-1].t)+gapTxt}
 /* 体重记录（每周一次） */
 var WTLS='fantuan_weight_v1';var wtLog=null;
 try{wtLog=JSON.parse(localStorage.getItem(WTLS))}catch(e){wtLog=null}
