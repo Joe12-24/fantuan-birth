@@ -369,22 +369,6 @@ summary{font-weight:700;cursor:pointer;padding:4px 0}
 </ul>
 </div>
 
-<div class="card">
-<div class="c-title">📝 喂养日志（只存这台手机）</div>
-<div style="display:flex;gap:8px">
-<div class="flex1"><div class="c-small">冲（ml）</div><select class="inp" id="lgPrep"><option value="30">30</option><option value="60" selected>60</option><option value="90">90</option><option value="120">120</option><option value="150">150</option></select></div>
-<div class="flex1"><div class="c-small">喝（ml）</div><input type="text" inputmode="numeric" class="inp" id="lgDrank" placeholder="如 50"></div>
-</div>
-<button class="btn btn-pink" style="margin-top:10px" onclick="lgAdd()">记一顿（自动记当前时间）</button>
-<div class="big" id="lgTotal" style="text-align:center;padding-top:8px">今天还没记录</div>
-<div class="timer-log" id="lgList"></div>
-<div style="display:flex;gap:8px;margin-top:8px">
-<button class="btn btn-ghost flex1" onclick="lgUndo()">删上一条</button>
-<button class="btn btn-ghost flex1" onclick="lgClear()">清空日志</button>
-</div>
-<div class="c-small" style="margin-top:6px">日志用来判断加量和日总量：连续3顿喝光还找，才升档（见判断器）。</div>
-</div>
-
 <div class="card card-red">
 <div class="c-title">🚑 喂养红旗：出现任何一个，直接就医/打儿科电话</div>
 <ul>
@@ -395,6 +379,64 @@ summary{font-weight:700;cursor:pointer;padding:4px 0}
 <li>一天湿尿布 &lt;4 次、嘴唇干、囟门凹</li>
 <li>呼吸费劲、脸色发青发灰、皮肤黄染迅速加重到手脚</li>
 </ul>
+</div>
+</div>
+
+
+<!-- TAB 日志 -->
+<div class="page" id="pg-log">
+<div class="card">
+<div class="c-title">🍼 记一顿（记完不能改，只能删）</div>
+<div class="c-small">规则定死：<b>新增后不提供修改</b>，记错了就删掉那条重新记——这样日志永远是原始记录，判断加量时不会被改过的数骗了。时间自动记，按下按钮那一刻为准。</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div class="flex1"><div class="c-small">冲（ml）</div><select class="inp" id="lgPrep"><option value="30">30（1勺）</option><option value="60" selected>60（2勺）</option><option value="90">90（3勺）</option><option value="120">120（4勺）</option><option value="150">150（5勺）</option></select></div>
+<div class="flex1"><div class="c-small">实际喝（ml）</div><input type="text" inputmode="numeric" class="inp" id="lgDrank" placeholder="如 50"></div>
+</div>
+<button class="btn btn-pink" style="margin-top:10px" onclick="lgAdd()">记一顿（自动记当前时间）</button>
+<div class="big" id="lgTotal" style="text-align:center;padding-top:8px">今天还没记录</div>
+<div class="c-small" id="lgSince" style="text-align:center"></div>
+</div>
+
+<div class="card">
+<div class="c-title">📈 喂奶曲线（自动画线）</div>
+<div class="c-small">粉线＝每顿实际喝的量（按记录时间排），灰柱＝那顿冲的量。线一路往上爬、灰柱总被喝光，就是该升档的信号；线掉下来或剩很多，先想胀气和困，别先想奶不够。</div>
+<canvas id="feedChart" style="width:100%;height:190px;display:block;margin-top:8px"></canvas>
+<div class="c-small" id="feedChartNote"></div>
+</div>
+
+<div class="card">
+<div class="c-title">📒 全部记录（只能删，不能改）</div>
+<div id="lgList"></div>
+<button class="btn btn-ghost" style="margin-top:8px" onclick="lgClear()">清空全部日志</button>
+</div>
+
+<div class="card card-green">
+<div class="c-title">⚖️ 体重：每周称一次，记这里</div>
+<div class="c-small">规矩：<b>每周同一天、同一台秤、同一时段</b>（比如每周一早上、喂奶前、只穿尿布）称一次就够，天天称只制造焦虑。里程碑：<b>12-01~04 回到出生重 3.53kg</b>，之后每周约 <b>+140~210g</b>（每天20~30g）。两次称重之间没长、或掉了超过100g，把那周的喂养日志一起带去问医生。</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div class="flex1"><div class="c-small">体重（克，如 3480）</div><input type="text" inputmode="numeric" class="inp" id="wtVal" placeholder="如 3480"></div>
+</div>
+<button class="btn btn-pink" style="margin-top:10px" onclick="wtAdd()">记一次体重（自动记今天日期）</button>
+<canvas id="wtChart" style="width:100%;height:150px;display:block;margin-top:10px"></canvas>
+<div class="c-small">绿线＝体重，虚线＝出生重 3530g。先掉后涨是正常曲线，关键看第2周起有没有稳定往上。</div>
+<div id="wtList" style="margin-top:6px"></div>
+</div>
+
+<div class="card card-amber">
+<div class="c-title">🔔 即将遇到（按 11-24 出生对齐，你没想起来的先替你记着）</div>
+<div class="tl"><div class="tl-t">最优先</div><div class="flex1"><b>便血复查还没闭环</b>：大便常规＋潜血要找机会补上；再出现红点，先拍照留尿布再就医，别等下一条的时间点。</div></div>
+<div class="tl"><div class="tl-t">11-29~12-02</div><div class="flex1"><b>黄疸高峰尾巴</b>：第5~7天是峰值区。出院时约的黄疸复查别错过；黄染蔓延到手脚、或她嗜睡不吃，提前去测胆红素。</div></div>
+<div class="tl"><div class="tl-t">12-01~08</div><div class="flex1"><b>脐带脱落窗口</b>：一般出生后1~2周脱落。脱落前保持干燥、别手抠；脱落后少量渗血正常，红肿、臭味、持续出血就医。</div></div>
+<div class="tl"><div class="tl-t">约12-03</div><div class="flex1"><b>第一个猛涨期（7~10天）</b>：会突然变成1~2小时就要吃、傍晚连着闹，是来催奶量的，2~3天过去。别在这个窗口怀疑奶不够而乱加顿加量。</div></div>
+<div class="tl"><div class="tl-t">约12-08</div><div class="flex1"><b>维生素D该开始了</b>：一般出生后约2周起每天400IU（奶粉喂养听医生按奶量折算）。下次见医生时确认品牌和剂量，别自己先买一堆。</div></div>
+<div class="tl"><div class="tl-t">12月中</div><div class="flex1"><b>足底血结果查询</b>：11-27采的筛查，结果一般1~2周出，在医院公众号/筛查中心查；没消息通常是好消息，但<b>要自己查到才算闭环</b>，别只等电话。</div></div>
+<div class="tl"><div class="tl-t">12月中</div><div class="flex1"><b>卡介苗脓包期</b>：11-26打的左上臂，2~4周后会红肿、起小脓包，这是正常反应：不挤、不贴创可贴、洗澡避开揉搓，破了擦干就行；腋下摸到肿块或长期不愈才就医。</div></div>
+<div class="tl"><div class="tl-t">12月中下旬</div><div class="flex1"><b>胀气高峰（传说中的二月闹提前预告）</b>：第2~6周肠胀气最重，傍晚闹得最凶。排气操、飞机抱、拍嗝的流程提前练熟，到时候别临时换十种办法。</div></div>
+<div class="tl"><div class="tl-t">12-24前</div><div class="flex1"><b>出生证明</b>：一般出生后1个月内办，<b>办之前必须先定名</b>——名字没定，这件事会被卡住。定名和办证要一起排进12月。</div></div>
+<div class="tl"><div class="tl-t">12-24</div><div class="flex1"><b>满月</b>：乙肝第2针该打了，提前问社区接种门诊时间；满月儿保顺带确认五联、沛儿13有没有货，并把<b>轮状第一剂</b>的时间钉死（第一剂必须在6~12周内开口，过期打不了）。</div></div>
+<div class="tl"><div class="tl-t">约01-05</div><div class="flex1"><b>42天复查</b>：妈妈（伤口、恶露、盆底）和宝宝（体重、发育、黄疸消退）一起，提前一周挂号，别等到日子才约。</div></div>
+<div class="tl"><div class="tl-t">02-22前</div><div class="flex1"><b>上户口＋新生儿医保</b>：出生90天内参保，缴费可追溯到出生日，住院那笔才有机会报。顺序是：出生证明 → 户口 → 医保，别倒着跑。</div></div>
+<div class="note">还有两件小事：<b>听力筛查</b>如果出院前没做或没通过，42天内要复查，问清出院小结上写的是哪种；<b>安全座椅</b>下次坐车去复查就要用，别抱着坐车。</div>
 </div>
 </div>
 
@@ -461,6 +503,7 @@ summary{font-weight:700;cursor:pointer;padding:4px 0}
 <button class="tabbtn" id="tb-bag" onclick="goTab('bag')"><span class="tabico">🧳</span>待产包</button>
 <button class="tabbtn" id="tb-feed" onclick="goTab('feed')"><span class="tabico">🍼</span>喂养</button>
 <button class="tabbtn" id="tb-milk" onclick="goTab('milk')"><span class="tabico">🥄</span>奶量</button>
+<button class="tabbtn" id="tb-log" onclick="goTab('log')"><span class="tabico">📈</span>日志</button>
 <button class="tabbtn" id="tb-mom" onclick="goTab('mom')"><span class="tabico">🌸</span>妈妈护理</button>
 </div>
 
@@ -493,7 +536,7 @@ else if(state.bagVer!==BAGVER){var oldm={};state.items.forEach(function(x){oldm[
 return state}
 function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){alert('照片太多，手机浏览器存不下了：请删几张旧照片再试')}}
 load();
-function goTab(t){['go','hosp','bag','feed','milk','mom'].forEach(function(x){document.getElementById('pg-'+x).classList.toggle('page-on',x===t);document.getElementById('tb-'+x).classList.toggle('tabbtn-on',x===t)});window.scrollTo(0,0)}
+function goTab(t){['go','hosp','bag','feed','milk','log','mom'].forEach(function(x){document.getElementById('pg-'+x).classList.toggle('page-on',x===t);document.getElementById('tb-'+x).classList.toggle('tabbtn-on',x===t)});window.scrollTo(0,0);if(t==='log'){setTimeout(function(){lgRender()},60)}}
 /* 宫缩计时 */
 var tmStart=null,tmInt=null,tmList=[];
 function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r}
@@ -575,16 +618,78 @@ function lgSave(){try{localStorage.setItem(MILKLS,JSON.stringify(milkLog))}catch
 function lgAdd(){var prep=parseInt(document.getElementById('lgPrep').value,10);
 var drank=parseInt(document.getElementById('lgDrank').value,10);
 if(isNaN(drank)){alert('先填喝了多少 ml');return}
+if(drank<0||drank>prep+30){alert('喝的量不对：不能小于0，也不能比冲的量多太多');return}
 milkLog.push({t:Date.now(),prep:prep,drank:drank});document.getElementById('lgDrank').value='';lgSave();lgRender()}
-function lgUndo(){milkLog.pop();lgSave();lgRender()}
+function lgDel(i){if(confirm('删掉这条记录？删了恢复不了。')){milkLog.splice(i,1);lgSave();lgRender()}}
 function lgClear(){if(confirm('清空全部喂养日志？')){milkLog=[];lgSave();lgRender()}}
-function lgRender(){var now=new Date();var dayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+function fmtDT(t){var d=new Date(t);var hh=d.getHours(),mm=d.getMinutes();
+return (d.getMonth()+1)+'-'+d.getDate()+' '+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm}
+function lgRender(){var el=document.getElementById('lgList');if(!el)return;
+var now=new Date();var dayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
 var today=milkLog.filter(function(x){return x.t>=dayStart});
 var sum=today.reduce(function(a,x){return a+x.drank},0);
 document.getElementById('lgTotal').textContent=today.length?('今天已喂 '+today.length+' 顿 · 共喝 '+sum+' ml'):'今天还没记录';
-var rows=milkLog.slice(-14).reverse().map(function(x){var d=new Date(x.t);var hh=d.getHours(),mm=d.getMinutes();
-return (d.getMonth()+1)+'-'+d.getDate()+' '+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+' · 冲 '+x.prep+'ml · 喝 '+x.drank+'ml'}).join('<br>');
-document.getElementById('lgList').innerHTML=rows}
+var since=document.getElementById('lgSince');
+if(milkLog.length){var last=milkLog[milkLog.length-1].t;var mins=Math.max(0,Math.round((Date.now()-last)/60000));
+since.textContent='距上次喂奶：'+(mins>=60?(Math.floor(mins/60)+'小时'+(mins%60)+'分钟'):(mins+'分钟'))+'（上次 '+fmtDT(last)+'）'}
+else{since.textContent=''}
+var rows=milkLog.map(function(x,i){return '<div class="item"><div class="flex1"><div class="item-name">'+x.drank+' ml <span class="c-small">冲 '+x.prep+'ml · 剩 '+(x.prep-x.drank)+'ml</span></div><div class="c-small">'+fmtDT(x.t)+' 记录 · 不可修改</div></div><button class="del" onclick="lgDel('+i+')">✕</button></div>'}).reverse().join('');
+el.innerHTML=rows||'<div class="c-small">还没有记录，喂完第一顿就记上。</div>';
+drawFeedChart();wtRender()}
+function setupCanvas(cv,h){var dpr=window.devicePixelRatio||1;var w=cv.clientWidth;if(!w)return null;
+cv.width=w*dpr;cv.height=h*dpr;var ctx=cv.getContext('2d');if(!ctx)return null;ctx.scale(dpr,dpr);
+return {ctx:ctx,w:w,h:h}}
+function drawFeedChart(){var cv=document.getElementById('feedChart');if(!cv)return;
+var box=setupCanvas(cv,190);if(!box)return;var ctx=box.ctx,W=box.w,H=box.h;
+var data=milkLog.slice(-30);var note=document.getElementById('feedChartNote');
+if(data.length<2){note.textContent='记满2顿就开始自动画线。';return}
+note.textContent='最近 '+data.length+' 顿 · 第一顿 '+fmtDT(data[0].t)+' · 最新一顿 '+data[data.length-1].drank+'ml';
+var maxV=150;data.forEach(function(x){if(x.prep>maxV)maxV=x.prep});
+var padL=30,padR=8,padT=10,padB=22;var iw=W-padL-padR,ih=H-padT-padB;
+ctx.strokeStyle='#E8DCCB';ctx.fillStyle='#8A7A6B';ctx.font='10px sans-serif';ctx.lineWidth=1;
+[0,60,120].forEach(function(v){if(v>maxV)return;var y=padT+ih-(v/maxV)*ih;
+ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();ctx.fillText(v+'',4,y+3)});
+var step=iw/Math.max(data.length-1,1);
+data.forEach(function(x,i){var cx=padL+step*i;var bh=(x.prep/maxV)*ih;
+ctx.fillStyle='#EDE4D6';ctx.fillRect(cx-5,padT+ih-bh,10,bh)});
+ctx.strokeStyle='#E56B8C';ctx.lineWidth=2;ctx.beginPath();
+data.forEach(function(x,i){var cx=padL+step*i;var cy=padT+ih-(x.drank/maxV)*ih;
+if(i===0)ctx.moveTo(cx,cy);else ctx.lineTo(cx,cy)});
+ctx.stroke();ctx.fillStyle='#E56B8C';
+data.forEach(function(x,i){var cx=padL+step*i;var cy=padT+ih-(x.drank/maxV)*ih;
+ctx.beginPath();ctx.arc(cx,cy,3,0,6.3);ctx.fill()});
+ctx.fillStyle='#8A7A6B';ctx.font='10px sans-serif';
+data.forEach(function(x,i){if(i%Math.ceil(data.length/4)!==0&&i!==data.length-1)return;
+var cx=padL+step*i;var d=new Date(x.t);ctx.fillText((d.getMonth()+1)+'-'+d.getDate()+' '+d.getHours()+'时',Math.min(cx-14,W-52),H-6)})}
+/* 体重记录（每周一次） */
+var WTLS='fantuan_weight_v1';var wtLog=null;
+try{wtLog=JSON.parse(localStorage.getItem(WTLS))}catch(e){wtLog=null}
+if(!wtLog||!wtLog.length){wtLog=[{t:new Date('2026-11-24T11:01:00+08:00').getTime(),g:3530,birth:true}]}
+function wtSave(){try{localStorage.setItem(WTLS,JSON.stringify(wtLog))}catch(e){}}
+function wtAdd(){var g=parseInt(document.getElementById('wtVal').value,10);
+if(isNaN(g)||g<1500||g>9000){alert('填克数，比如 3480');return}
+wtLog.push({t:Date.now(),g:g});wtLog.sort(function(a,b){return a.t-b.t});
+document.getElementById('wtVal').value='';wtSave();wtRender()}
+function wtDel(i){if(confirm('删掉这条体重记录？')){wtLog.splice(i,1);wtSave();wtRender()}}
+function wtRender(){var el=document.getElementById('wtList');if(!el)return;
+el.innerHTML=wtLog.map(function(x,i){var d=new Date(x.t);
+return '<div class="item"><div class="flex1"><div class="item-name">'+x.g+' g <span class="c-small">'+(x.birth?'出生重':'')+'</span></div><div class="c-small">'+(d.getMonth()+1)+'-'+d.getDate()+' 记录 · 不可修改</div></div>'+(x.birth?'':'<button class="del" onclick="wtDel('+i+')">✕</button>')+'</div>'}).reverse().join('');
+drawWtChart()}
+function drawWtChart(){var cv=document.getElementById('wtChart');if(!cv)return;
+var box=setupCanvas(cv,150);if(!box)return;var ctx=box.ctx,W=box.w,H=box.h;
+if(wtLog.length<1)return;
+var gs=wtLog.map(function(x){return x.g});var mn=Math.min.apply(null,gs.concat([3530]))-150;var mx=Math.max.apply(null,gs.concat([3530]))+150;
+var padL=36,padR=8,padT=10,padB=20;var iw=W-padL-padR,ih=H-padT-padB;
+function Y(v){return padT+ih-((v-mn)/(mx-mn))*ih}
+ctx.strokeStyle='#C9BBA6';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(padL,Y(3530));ctx.lineTo(W-padR,Y(3530));ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle='#8A7A6B';ctx.font='10px sans-serif';ctx.fillText('3530',2,Y(3530)+3);
+var t0=wtLog[0].t,t1=wtLog[wtLog.length-1].t;if(t1===t0)t1=t0+86400000;
+function X(t){return padL+((t-t0)/(t1-t0))*iw}
+ctx.strokeStyle='#1E7D4F';ctx.lineWidth=2;ctx.beginPath();
+wtLog.forEach(function(x,i){if(i===0)ctx.moveTo(X(x.t),Y(x.g));else ctx.lineTo(X(x.t),Y(x.g))});
+ctx.stroke();ctx.fillStyle='#1E7D4F';
+wtLog.forEach(function(x){ctx.beginPath();ctx.arc(X(x.t),Y(x.g),3.5,0,6.3);ctx.fill();
+ctx.fillText(x.g+'',Math.min(X(x.t)-12,W-40),Y(x.g)-8)})}
 lgRender();
 renderGo();renderBag();tmRender();
 </script>
